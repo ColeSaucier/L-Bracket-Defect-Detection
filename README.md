@@ -1,4 +1,4 @@
-Quick project utilizing anomalib Python package and OpenCV for defect detection (particularly 3d printed L brackets).
+Project utilizing anomalib Python package and OpenCV for defect detection (particularly 3d printed L brackets).
 
 Python scripts 
 - Pre-process script cropping images to components.
