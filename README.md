@@ -22,7 +22,7 @@ Scripts
 
 
 
-
+---------------------------------------------------------------------------------------------------------------
 **Anomalib Version**
 
 On test data, correctly labeled all defect components (9/9). Labeled most good components as good (4/5). 
