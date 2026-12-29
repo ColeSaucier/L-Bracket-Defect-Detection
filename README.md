@@ -1,4 +1,5 @@
 3D-Print L-Bracket Defect Detection (PyTorch)
+
 ML detection pipeline for identifying defects (primarily stringing and hole occlusion) on 3D-printed L-brackets. The system is trained only on good examples. A frozen ImageNet-pretrained ResNet50 (via torchvision) extracts 2048-dimensional features; a Mahalanobis distance model is then fit on those features. At inference time each component is photographed from two sides; the two anomaly scores are averaged (paired evaluation) and compared against a threshold.Results
 
 - All defect components correctly flagged
@@ -14,7 +15,9 @@ Notes
 Scripts
 Pytorch_ResNet.py — feature extraction, Mahalanobis fitting, and evaluation
 evaluate_pairs.py — pair-aware inference on a folder of A/B images
-<img width="1403" height="704" alt="Pytorch_Component_Visualization" src="https://github.com/user-attachments/assets/422830a7-7278-4200-ab09-7fca25302943" />
+
+<img width="1500" height="750" alt="Figure_PyTorchPreModel_Data" src="https://github.com/user-attachments/assets/4dbe0e36-c0c1-4635-baf7-7acea7e11fef" />
+
 
 
 
