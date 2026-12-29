@@ -1,14 +1,35 @@
-Project utilizing anomalib Python package and OpenCV for defect detection (particularly 3d printed L brackets).
+3D-Print L-Bracket Defect Detection (PyTorch)
+ML detection pipeline for identifying defects (primarily stringing and hole occlusion) on 3D-printed L-brackets. The system is trained only on good examples. A frozen ImageNet-pretrained ResNet50 (via torchvision) extracts 2048-dimensional features; a Mahalanobis distance model is then fit on those features. At inference time each component is photographed from two sides; the two anomaly scores are averaged (paired evaluation) and compared against a threshold.Results
 
-Python scripts 
+- All defect components correctly flagged
+- All good components correctly accepted except one outlier (light stringing)
+- Perfect separation on the remaining test set after averaging the two views
+
+Notes
+- Dataset is small (~35 components total).
+- Defects were produced with deliberately poor print settings rather than collected from normal production.
+- Images captured with a 2022 Android phone (48 MP main camera) under consistent lighting and setup.
+- A simple preprocessing crop centers the bracket (OpenCV).
+
+Scripts
+Pytorch_ResNet.py — feature extraction, Mahalanobis fitting, and evaluation
+evaluate_pairs.py — pair-aware inference on a folder of A/B images
+<img width="1403" height="704" alt="Pytorch_Component_Visualization" src="https://github.com/user-attachments/assets/422830a7-7278-4200-ab09-7fca25302943" />
+
+
+
+
+
+Anomalib Version
+On test data, correctly labeled all defect components (9/9). Labeled most good components as good (4/5). 
+
+Scripts 
 - Pre-process script cropping images to components.
 - Training script to build a model on 'good' processed 640x640 images.
-- Evaluate script for a new component (evaluates two sides and applies model and threshold).
+- Evaluate script for inference on a new component (evaluates two sides and applies model and threshold).
 
-Used for defect detection in 3d printed L-bracket particularly stringing/hole occlusion issues.
 
-On test data, correctly labeled all defect components (9/9) and labeled most good components as good (4/5). 
-With the small dataset of only 35 total components it's good, correctly identifying all defects, though could be improved with better printer settings for our good set and more data.
+With the small dataset of only 35 total components it's good, correctly identifying all defects, though could be improved with perfect printer settings (and more data).
 
 Photos were shot with an Android from 2022 on the 48MP main camera with good book lighting and consistent setup.
 <img width="1500" height="750" alt="workspaceartifactsaveraged_scores_scatter" src="https://github.com/user-attachments/assets/fbab6702-4eb7-4ed3-a7fa-e42a5d5ec6d0" />
