@@ -13,8 +13,8 @@ Notes
 - A simple preprocessing crop centers the bracket (OpenCV).
 
 Scripts
-Pytorch_ResNet.py — feature extraction, Mahalanobis fitting, and evaluation
-evaluate_pairs.py — pair-aware inference on a folder of A/B images
+- Pytorch_ResNet.py — feature extraction, Mahalanobis fitting, and evaluation
+- evaluate_pairs.py — pair-aware inference on a folder of A/B images
 
 <img width="1500" height="750" alt="Figure_PyTorchPreModel_Data" src="https://github.com/user-attachments/assets/4dbe0e36-c0c1-4635-baf7-7acea7e11fef" />
 
