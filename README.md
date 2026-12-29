@@ -25,7 +25,7 @@ Scripts
 ---------------------------------------------------------------------------------------------------------------
 **Anomalib Version**
 
-On test data, correctly labeled all defect components (9/9). Labeled most good components as good (4/5). 
+On test data, correctly labeled all defect components (9/9). Correctly labeled most good components (4/5). 
 
 Scripts 
 - Pre-process script cropping images to components.
